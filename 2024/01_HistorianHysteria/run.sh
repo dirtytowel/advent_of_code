@@ -15,7 +15,7 @@ for i in $(seq 1 $(wc -l < $@)); do
   [ $d -lt 0 ] && d=$(expr $d \* -1)
 
 
-  echo $mc1 $mc2 $d
+  echo $mc1 $mc2 $d $ss
 
   silver=$(expr $silver + $d)
   gold=$(expr $ss \* $mc1 + $gold)
