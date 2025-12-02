@@ -3,7 +3,7 @@
 current=50
 count=0
 
-for i in $(cat ./input.txt); do
+for i in $(cat $@); do
   
   direction=$(echo $i | cut -c1-1)
   amount=${i#?}
