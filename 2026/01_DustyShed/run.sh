@@ -1,13 +1,16 @@
 #!/bin/sh
 
-pt1=1
-for i in $(sort $@ | uniq -c | sort -rn | head -n3 | awk '{print $2}'); do
-  pt1=$(( pt1 * i ))
-done
-echo $pt1
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+sort "$@" | uniq -c | sort -rn > "$tmp"
 
-pt2=1
-for i in $(sort $@ | uniq -c | sort -rn | tail -n3 | awk '{print $2}'); do
-  pt2=$(( pt2 * i ))
-done
-echo $pt2
+func() {
+  output=1
+  for i in $($1 -n3 "$tmp" | awk '{print $2}'); do
+    output=$(( output * i ))
+  done
+  echo $output
+}
+
+func head
+func tail
