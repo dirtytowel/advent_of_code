@@ -1,0 +1,2 @@
+./run.sh input.txt  0.01s user 0.00s system 200% cpu 0.005 total
+./run.sh bigboy.txt  66.18s user 1.20s system 499% cpu 13.499 total
