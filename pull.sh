@@ -5,7 +5,8 @@ if [ ! -f session.txt ]; then
     exit 1
 fi
 
-session=$(cat session.txt)
+session=$(awk '$6=="session"{print $7}' session.txt)
+[ -n "$session" ] || session=$(tr -d '[:space:]' < session.txt)
 
 year=$(date +"%Y")
 day=$(date +"%-d")
@@ -23,6 +24,7 @@ bigboy_solutions_url="https://raw.githubusercontent.com/Error916/Aoc$year/refs/h
 
 pull=$(curl -s --header "Cookie: session=$session;" "$url")
 name=$(echo "$pull" | sed -n 's/.*<h2>--- Day [0-9]\+: \(.*\) ---<\/h2>.*/\1/p' | tr -d ' ')
+[ -n "$name" ] || { echo "Error: couldn't get puzzle name (bad session?)"; exit 1; }
 dir="$year/$(printf "%02d" $day)_$name"
 
 mkdir -p "$dir"
@@ -30,8 +32,8 @@ mkdir -p "$dir"
 curl -s --header "Cookie: session=$session;" "$input_url" -o "$dir/input.txt"
 
 # Download bigboy files
-wget -q "$bigboy_solutions_url" -O "$dir/bigboy_solutions.txt"
-wget -q "$bigboy_url" -O "$dir/day$day.7z"
+wget -q "$bigboy_solutions_url" -O "$dir/bigboy_solutions.txt" || rm -f "$dir/bigboy_solutions.txt"
+wget -q "$bigboy_url" -O "$dir/day$day.7z" || rm -f "$dir/day$day.7z"
 
 # Extract bigboy archive if downloaded
 if [ -f "$dir/day$day.7z" ]; then
